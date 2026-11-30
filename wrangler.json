@@ -29,36 +29,36 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "flaremo",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_name": "flaremo-test",
+      "database_id": "e6999d6f-c185-4c4d-bce2-18631d1ccdb8",
       "migrations_dir": "./migrations"
     }
   ],
   "r2_buckets": [
     {
       "binding": "ATTACHMENTS",
-      "bucket_name": "flaremo-attachments"
+      "bucket_name": "flaremo-attachments-test"
     }
   ],
   "queues": {
     "producers": [
       {
         "binding": "MEMBER_REMOVAL_QUEUE",
-        "queue": "flaremo-member-removal"
+        "queue": "flaremo-member-removal-test"
       },
       {
         "binding": "DATA_EXPORT_QUEUE",
-        "queue": "flaremo-data-export"
+        "queue": "flaremo-data-export-test"
       }
     ],
     "consumers": [
       {
-        "queue": "flaremo-member-removal",
+        "queue": "flaremo-member-removal-test",
         "max_batch_size": 10,
         "max_retries": 5
       },
       {
-        "queue": "flaremo-data-export",
+        "queue": "flaremo-data-export-test",
         "max_batch_size": 5,
         "max_retries": 5
       }
@@ -84,9 +84,12 @@
     "crons": ["17 3 * * *"]
   },
   "vars": {
-    "FLAREMO_SINGLE_USER_EMAIL": "owner@flaremo.local",
-    "FLAREMO_SINGLE_USER_NAME": "FlareMo Owner",
-    "FLAREMO_PUBLIC_URL": "https://flaremo.example.workers.dev",
+    "FLAREMO_DEPLOY_REPOSITORY": "0Pluto/FlareMo",
+    "FLAREMO_SINGLE_USER_EMAIL": "ly.workmail@qq.com",
+    "FLAREMO_SINGLE_USER_NAME": "lazy",
+    "FLAREMO_PUBLIC_URL": "https://flaremoo.kuomo.site/",
+    "FLAREMO_TRUSTED_ORIGINS": "https://flaremoo.kuomo.site/",
+    "FLAREMO_TRASH_RETENTION_DAYS": "90",
     "FLAREMO_EMBEDDING_PROVIDER": "workers-ai",
     "FLAREMO_EMBEDDING_MODEL": "@cf/qwen/qwen3-embedding-0.6b",
     "FLAREMO_EMBEDDING_DIMENSIONS": "1024",
